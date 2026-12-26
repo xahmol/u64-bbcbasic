@@ -15,10 +15,8 @@ from PIL import Image, ImageDraw, ImageFont
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCREEN_SHOT = os.path.join(REPO_ROOT, 'screenshots', 'preview-shot.png')
-# the idi8b logo is cut from locifilemanager-v2's preview, a repository next
-# to this one (FM_PREVIEW overrides)
-FM_PREVIEW = os.environ.get('FM_PREVIEW', os.path.join(
-    REPO_ROOT, '..', 'locifilemanager-v2', 'screenshots', 'social-preview.png'))
+# the idi8b logo in the C64's pastel colours
+LOGO_C64 = os.path.join(REPO_ROOT, 'screenshots', 'idi8b-logo.png')
 OUT_PATH = os.path.join(REPO_ROOT, 'screenshots', 'social-preview.png')
 FONT_PATH = '/usr/share/fonts/truetype/ubuntu/UbuntuMono[wght].ttf'
 
@@ -33,7 +31,6 @@ C_GREEN = (15, 235, 16)
 SHOT_X1, SHOT_Y1 = 32, 95
 SHOT_X2, SHOT_Y2 = 727, 543
 TEXT_X = 760
-LOGO_FM = (768, 95, 1243, 275)          # the idi8b logo in the FM preview
 TITLE_Y, VERS_Y, DESC_Y, URL_Y = 320, 390, 447, 593
 
 
@@ -47,9 +44,10 @@ def main():
     off_x = SHOT_X1 + (panel_w - new_w) // 2
     off_y = SHOT_Y1 + (panel_h - new_h) // 2
 
-    logo = Image.open(FM_PREVIEW).crop(LOGO_FM)
-    ls = min((1260 - TEXT_X) / logo.width, 200 / logo.height)
-    logo = logo.resize((int(logo.width * ls), int(logo.height * ls)), Image.LANCZOS)
+    # scaled by a whole factor: the pixels stay sharp
+    logo = Image.open(LOGO_C64).convert('RGBA')
+    k = min((1260 - TEXT_X) // logo.width, 200 // logo.height)
+    logo = logo.resize((logo.width * k, logo.height * k), Image.NEAREST)
 
     f_title = ImageFont.truetype(FONT_PATH, 46)
     f_vers = ImageFont.truetype(FONT_PATH, 40)
@@ -62,7 +60,7 @@ def main():
     draw.rectangle([off_x - b, off_y - b, off_x + new_w + b, off_y + new_h + b],
                    outline=C_GREEN, width=b)
     canvas.paste(shot, (off_x, off_y))
-    canvas.paste(logo, (TEXT_X, 80))
+    canvas.paste(logo, (TEXT_X, 80 + (200 - logo.height) // 2), logo)
     draw.text((TEXT_X, TITLE_Y), "U64 BBC BASIC", font=f_title, fill=C_CYAN)
     draw.text((TEXT_X, VERS_Y), "v1.0.1", font=f_vers, fill=C_YELLOW)
     for i, line in enumerate(("BBC BASIC 3.10 as a",
