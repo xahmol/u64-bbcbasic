@@ -6,7 +6,7 @@ text is in the cartridge: `*HELP <subject>`.
 ## HELP
 
 ```
-U64 BBC BASIC 1.0.0: BBC BASIC 3.10 for
+U64 BBC BASIC 1.0.1: BBC BASIC 3.10 for
 the Ultimate 64 and C64 Ultimate.
 
   *HELP <keyword>   e.g. *HELP PRINT

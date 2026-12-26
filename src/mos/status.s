@@ -37,7 +37,7 @@ cmd_status:
 sw_sid      dta 'SID', 0
 cs_all:
     jsr st_text
-    dta 13, 'U64 BBC BASIC 1.0.0, BASIC 3.10', 13
+    dta 13, 'U64 BBC BASIC 1.0.1, BASIC 3.10', 13
     .if .def CART_TMB
     dta 'Cartridge  TwoMegabyter', 13, 0
     .else

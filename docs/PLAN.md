@@ -14,7 +14,7 @@ changes per version in CHANGELOG.md.
 | Interpreter | BBC BASIC 3.10 from Ivo van Poorten's annotated MADS source (`lib/bbc-basic`, a submodule), unchanged: the only change is a build target (`src/basic/u64-target.patch`); `make compare-core` checks it byte for byte against the reference ROM. Faster maths through tables for programs (`*TABLE`), never by patching the float routines |
 | Compatibility | BBC BASIC *programs*: the language and the behaviour of the VDU, graphics, sound and file statements. Not an emulator: no BBC memory map, BBC hardware or BBC machine code |
 | Assembler | MADS, the interpreter source's own assembler |
-| Cartridge | TwoMegabyter (CRT 87) for the Ultimates (UCI, REU, Ultimate Audio and turbo all usable) and EasyFlash subtype 1 for VICE and as a fallback, from one source; 16K mode with the KERNAL kept |
+| Cartridge | TwoMegabyter (CRT 88 since firmware 3.16, version 1.0.1; 87 before) for the Ultimates (UCI, REU, Ultimate Audio and turbo all usable) and EasyFlash subtype 1 for VICE and as a fallback, from one source; 16K mode with the KERNAL kept |
 | New functions | `*` commands (OSCLI), OSBYTE/OSWORD for values: BBC BASIC's token table is full |
 | Ultimate access | The command interface (UCI) in assembler in this repository (`src/mos/uci.s`), after ultimate-uci-oscar64; findings go back to that library |
 | Machine | An REU is expected (16 MB for Ultimate Audio); turbo at the machine's highest speed |

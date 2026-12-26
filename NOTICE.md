@@ -1,6 +1,7 @@
 # Notice: what is covered by which licence
 
-The cartridge images (`u64bbc-tmb.crt`, `u64bbc-ef.crt`) contain three kinds
+The cartridge images (`u64bbc-tmb.crt`,
+`u64bbc-tmb-fw315.crt`, `u64bbc-ef.crt`) contain three kinds
 of material.
 
 ## BBC BASIC 3.10 (cartridge bank 1)

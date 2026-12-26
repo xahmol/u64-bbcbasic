@@ -42,7 +42,7 @@ Rules that follow from this design:
 
 ## 2. Cartridge banks
 
-TwoMegabyter (CRT type 87, the normal build) and EasyFlash (VICE,
+TwoMegabyter (CRT type 88, the normal build) and EasyFlash (VICE,
 fallback) share the layout. Banks are 16K at `$8000`; free space as in
 the 1.0.0 build.
 

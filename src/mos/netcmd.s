@@ -922,14 +922,16 @@ jw_rts:
 ;            setting.
 ;   Uses:    A, X, Y, fs*, MOSBUF, osfblk.
 net_time:
+    sty fsCNT                   ; the place in the line (nt_str uses Y)
     ldx #0                      ; the file in MOSBUF
     lda #<nt_cfg1
     ldy #>nt_cfg1
     jsr nt_str
+    ldy fsCNT
     jsr s6_skipsp               ; a server?
     cmp #13
     beq nt_save
-    sty fsCNT                   ; (nt_str uses Y)
+    sty fsCNT
     lda #<nt_cfg2
     ldy #>nt_cfg2
     jsr nt_str

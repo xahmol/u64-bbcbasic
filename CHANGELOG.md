@@ -3,6 +3,42 @@
 All notable changes to U64 BBC BASIC. Versions follow
 [semantic versioning](https://semver.org/).
 
+## [1.0.1] - 2026-12-26
+
+For Ultimate 64 firmware 3.16, where 1.0.0's `u64bbc-tmb.crt` does not
+start. **Take the cartridge file for your firmware:**
+
+- **Firmware 3.16 or newer: `u64bbc-tmb.crt`.**
+- **Firmware 3.15 / 3.15a, and the Commodore 64 Ultimate:
+  `u64bbc-tmb-fw315.crt`.** The same program with the old type number. This
+  version was tested on firmware 3.16, not again on 3.15; version
+  [1.0.0](https://github.com/xahmol/u64-bbcbasic/releases/tag/v1.0.0) stays
+  available and works there as before.
+
+With the wrong file BASIC does not start (a blank screen, or the Ultimate
+refuses the file); reset and start the other one.
+
+### Changed
+
+- `u64bbc-tmb.crt` has CRT type 88: firmware 3.16 gave the TwoMegabyter
+  cartridge a new number (87 is now Magic Desk Plus, as in VICE).
+
+### Added
+
+- `u64bbc-tmb-fw315.crt`: the same cartridge with CRT type 87, for firmware
+  3.15 / 3.15a and the Commodore 64 Ultimate.
+
+### Fixed
+
+- `*NET` requests, also through `OPENIN "http://..."`: the 30 seconds without
+  data before "Timeout" are measured with the clock. They were counted in
+  reads of 40 ms, but firmware 3.16 answers a read at once when there is no
+  data, so a server that needs a moment gave "Timeout" much too early.
+- `*NET TIME`: without a server, leftovers of an earlier line could be taken
+  as one and set as the Ultimate's "Time Server 1" (until the Ultimate was
+  switched off, unless its settings were saved); a server that was given was
+  not used.
+
 ## [1.0.0] - 2026-10-23
 
 The first release: BBC BASIC 3.10 for the Ultimate 64 and C64 Ultimate as

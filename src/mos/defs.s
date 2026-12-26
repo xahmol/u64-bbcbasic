@@ -8,7 +8,7 @@
 
 ; Cartridge type (one of these is defined on the MADS command line)
 ;   CART_EF  : EasyFlash subtype 1 (VICE, fallback; UCI at $DE1C, no UA)
-;   CART_TMB : Protovision TwoMegabyter, CRT type 87 (UCI, REU, UA, turbo)
+;   CART_TMB : Protovision TwoMegabyter, CRT type 88 (UCI, REU, UA, turbo)
 
     .if .def CART_EF
 UCI_BASE    = $DE1C             ; EasyFlash makes the firmware move UCI

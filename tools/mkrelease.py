@@ -28,10 +28,19 @@ INSTALL = """U64 BBC BASIC {version}: installation
    Ultimate 64 / C64 Ultimate (make "idi8b" if it does not exist), for
    example /SD/idi8b/u64bbcbasic/ or /USB0/idi8b/u64bbcbasic/. The demos'
    paths in the README and the manual assume this place.
-2. In the Ultimate's file browser, start u64bbc-tmb.crt (firmware 3.15 or
-   newer). Its .cfg file next to it switches on the Command Interface, the
-   REU (16 MB), Ultimate Audio, the turbo registers and 8 UltiSIDs, for
-   this session only.
+2. In the Ultimate's file browser, start the file for your firmware (the
+   Ultimate's menu shows the version at the top):
+
+     Ultimate 64, firmware 3.16 or newer:   u64bbc-tmb.crt
+     Ultimate 64, firmware 3.15 / 3.15a:    u64bbc-tmb-fw315.crt
+     Commodore 64 Ultimate:                 u64bbc-tmb-fw315.crt
+
+   With the wrong file BASIC does not start (a blank screen, or the
+   Ultimate refuses the file): reset, and start the other one. They hold the same program; firmware 3.16 only gave this kind of
+   cartridge a new number. After an update from 3.15 to 3.16, change files.
+   The .cfg file next to it switches on the Command Interface, the REU
+   (16 MB), Ultimate Audio, the turbo registers and 8 UltiSIDs, for this
+   session only.
 3. Try the showcase:  *DIR /SD/idi8b/u64bbcbasic/demos/showcase
                       CHAIN "SHOW"
    (or press F1 on an empty line and pick a program in the file browser).
@@ -54,7 +63,7 @@ def main(version):
     if os.path.isdir(out):
         shutil.rmtree(out)
     os.makedirs(out)
-    crts = [os.path.join(build, "u64bbc-%s.%s" % (k, e)) for k in ("tmb", "ef") for e in ("crt", "cfg")]
+    crts = [os.path.join(build, "u64bbc-%s.%s" % (k, e)) for k in ("tmb", "tmb-fw315", "ef") for e in ("crt", "cfg")]
     pdf = os.path.join(ROOT, "docs", "manual", "U64_BBC_BASIC_MANUAL.pdf")
     for f in crts + [pdf]:
         if not os.path.exists(f):

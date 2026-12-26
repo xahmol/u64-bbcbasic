@@ -64,7 +64,7 @@ def main():
     canvas.paste(shot, (off_x, off_y))
     canvas.paste(logo, (TEXT_X, 80))
     draw.text((TEXT_X, TITLE_Y), "U64 BBC BASIC", font=f_title, fill=C_CYAN)
-    draw.text((TEXT_X, VERS_Y), "v1.0.0", font=f_vers, fill=C_YELLOW)
+    draw.text((TEXT_X, VERS_Y), "v1.0.1", font=f_vers, fill=C_YELLOW)
     for i, line in enumerate(("BBC BASIC 3.10 as a",
                               "cartridge for the U64",
                               "and the C64 Ultimate")):

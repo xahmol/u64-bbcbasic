@@ -6,7 +6,7 @@ BBC-style MOS (machine operating system) on top of the C64 KERNAL, and
 
 ![U64 BBC BASIC](screenshots/social-preview.png)
 
-**Version 1.0.0.** The interpreter is the original BBC BASIC 3.10,
+**Version 1.0.1.** The interpreter is the original BBC BASIC 3.10,
 unchanged, running at the Ultimate's turbo speed. Around it:
 
 - **Screen and graphics:** the BBC's screen modes, teletext MODE 7, Upic
@@ -63,7 +63,8 @@ streams ([playlist](https://www.youtube.com/playlist?list=PLWExM0Ai4nOY)):
 
 | File | Type | For |
 |---|---|---|
-| `u64bbc-tmb.crt` | Protovision TwoMegabyter (CRT type 87) | Ultimate 64 / C64 Ultimate: UCI, REU, Ultimate Audio and turbo all usable |
+| `u64bbc-tmb.crt` | Protovision TwoMegabyter (CRT type 88) | Ultimate 64 with firmware 3.16 or newer: UCI, REU, Ultimate Audio and turbo all usable |
+| `u64bbc-tmb-fw315.crt` | the same as CRT type 87 | firmware 3.15 / 3.15a and the Commodore 64 Ultimate |
 | `u64bbc-ef.crt` | EasyFlash, subtype 1 | VICE, and as a fallback (no Ultimate Audio; the firmware moves UCI to `$DE1C`) |
 
 Copy the `.cfg` with the same name next to the `.crt`. When the cartridge
@@ -74,6 +75,22 @@ Soundtracker does: UltiSID 1 at `$D400`, UltiSID 2 at `$D420`, each split
 four ways; SIDs in the sockets keep their addresses and play along). The
 settings are loaded into memory only, not saved to flash. A 16 MB REU is
 expected.
+
+**Which cartridge file for which firmware:**
+
+| Your machine | Start this file |
+|---|---|
+| Ultimate 64, firmware **3.16 or newer** | `u64bbc-tmb.crt` |
+| Ultimate 64, firmware **3.15 / 3.15a** | `u64bbc-tmb-fw315.crt` |
+| Commodore 64 Ultimate | `u64bbc-tmb-fw315.crt` |
+
+The two files hold the same program. Only the cartridge's type number
+differs: firmware 3.16 gave the TwoMegabyter cartridge the number 88, and 87
+is now another cartridge (Magic Desk Plus). **With the wrong file BASIC does
+not start (a blank screen, or the Ultimate refuses the file): reset, and
+start the other one.** Nothing is damaged by it. After updating your Ultimate from 3.15 to 3.16,
+change to `u64bbc-tmb.crt`, also where you set it as the cartridge that
+starts at power-on. The Ultimate's menu shows the firmware version at the top.
 
 **Commodore 64 Ultimate:** not fully functional yet. U64 BBC BASIC relies
 on features of the Ultimate 64 firmware 3.15a, which Commodore has not yet
@@ -146,7 +163,7 @@ make, `patch`. VICE (`x64sc`) and Node.js (`npx`) for the tests.
 ```
 git clone --recurse-submodules https://github.com/xahmol/u64-bbcbasic
 cd u64-bbcbasic
-make                # build/u64bbc-tmb.crt, build/u64bbc-ef.crt and .cfg
+make                # build/u64bbc-tmb.crt, -tmb-fw315.crt, -ef.crt and .cfg
 make compare-core   # BBC BASIC 3.10 still identical to the reference ROM
 make vice           # run in VICE
 make e2e            # end-to-end tests (tests/e2e/README.md)

@@ -7,7 +7,8 @@ roadmap: `docs/PLAN.md`. Banks, RAM, zero page, HIMEM and REU maps:
 
 ## Build and test
 
-- `make` builds `build/u64bbc-tmb.crt` and `build/u64bbc-ef.crt` (+ `.cfg`).
+- `make` builds `build/u64bbc-tmb.crt` (firmware 3.16+),
+  `build/u64bbc-tmb-fw315.crt` (3.15, the same code) and `build/u64bbc-ef.crt` (+ `.cfg`).
 - `make deploy` installs them with the demos (tokenised) on the Ultimate:
   `/<ULTDRV1>/idi8b/u64bbcbasic/` (`tools/deploy.py`; `.148`: `SD`).
 - `make compare-core`: the interpreter must stay identical to Ivo van

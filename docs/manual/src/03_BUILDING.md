@@ -12,7 +12,7 @@ c64bridge).
 ```
 git clone --recurse-submodules https://github.com/xahmol/u64-bbcbasic
 cd u64-bbcbasic
-make                # build/u64bbc-tmb.crt, build/u64bbc-ef.crt and .cfg
+make                # build/u64bbc-tmb.crt, -tmb-fw315.crt, -ef.crt and .cfg
 make compare-core   # BBC BASIC 3.10 still identical to the reference ROM
 make vice           # run in VICE
 make e2e            # end-to-end tests (tests/e2e/README.md)

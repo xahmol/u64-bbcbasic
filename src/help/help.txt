@@ -12,7 +12,7 @@
 # Text is plain ASCII; "U64:" paragraphs describe this machine.
 
 @@ HELP
-U64 BBC BASIC 1.0.0: BBC BASIC 3.10 for the Ultimate 64 and C64 Ultimate.
+U64 BBC BASIC 1.0.1: BBC BASIC 3.10 for the Ultimate 64 and C64 Ultimate.
 
   *HELP <keyword>   e.g. *HELP PRINT
   *HELP *<command>  e.g. *HELP *CAT

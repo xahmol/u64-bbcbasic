@@ -7,15 +7,17 @@ Types:
        two 8K CHIP packets (ROML at $8000, ROMH at $A000), as VICE and the
        Ultimate expect for EasyFlash. Starts in Ultimax mode (EXROM=1,
        GAME=0).
-  tmb  Protovision TwoMegabyter (CRT type 87): one 16K CHIP packet per
-       bank at $8000, starts in 16K mode (EXROM=0, GAME=0). Follows
+  tmb  Protovision TwoMegabyter (CRT type 88, firmware 3.16 and newer):
+       one 16K CHIP packet per bank at $8000, starts in 16K mode (EXROM=0, GAME=0). Follows
        Protovision's make_crt_twomeg.py (GideonZ/1541ultimate,
        software/6502/megabyter).
+  tmb-fw315  the same with CRT type 87, TwoMegabyter's number in firmware
+       3.15 (in 3.16 and VICE that is Magic Desk Plus).
 
 CRT format: VICE manual chapter 17 (header $40 bytes, big-endian fields,
 subtype at offset $1A).
 
-Usage: mkcrt.py --type ef|tmb --name NAME -o OUT.crt BANK [BANK ...]
+Usage: mkcrt.py --type ef|tmb|tmb-fw315 --name NAME -o OUT.crt BANK [BANK ...]
 
 Each BANK is a file of 16K banks, all used in order, or FILE:N for only
 the N-th 16K bank of FILE. Banks are numbered in the order given.
@@ -26,7 +28,8 @@ import struct
 TYPES = {
     #       type, exrom, game, subtype, version, split banks
     "ef":  (32, 1, 0, 1, 0x0101, True),
-    "tmb": (87, 0, 0, 0, 0x0100, False),
+    "tmb": (88, 0, 0, 0, 0x0100, False),
+    "tmb-fw315": (87, 0, 0, 0, 0x0100, False),
 }
 
 

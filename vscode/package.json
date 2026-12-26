@@ -2,7 +2,7 @@
   "name": "u64-bbcbasic",
   "displayName": "U64 BBC BASIC",
   "description": "Write BBC BASIC on your PC and run it on an Ultimate 64 / C64 Ultimate running the U64 BBC BASIC cartridge.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "xahmol",
   "license": "GPL-3.0-only",
   "repository": {

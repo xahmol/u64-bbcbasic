@@ -37,7 +37,9 @@ GEN       = $(BUILD)/gen/tables.s $(BUILD)/gen/ul_r1.s $(BUILD)/gen/ul_r2.s \
 ULTIP1   ?= <set_ULTIP1_in_.env>
 ULTPATH   = /Temp/
 
-CRTS      = $(BUILD)/$(NAME)-tmb.crt $(BUILD)/$(NAME)-ef.crt
+# tmb: firmware 3.16 and newer, tmb-fw315: the same code for 3.15 and the C64
+# Ultimate (another CRT type, tools/mkcrt.py), ef: EasyFlash
+CRTS      = $(BUILD)/$(NAME)-tmb.crt $(BUILD)/$(NAME)-tmb-fw315.crt $(BUILD)/$(NAME)-ef.crt
 CFGS      = $(CRTS:.crt=.cfg)
 
 .PHONY: all clean compare-core e2e e2e-vice e2e-u64 vice deploy check-deploy checkcfg vscode vscode-test manual docs release
@@ -152,6 +154,9 @@ $(BUILD)/$(NAME)-ef.crt: $(BUILD)/mos-ef.bin $(BUILD)/basic.rom $(BUILD)/help.bi
 
 $(BUILD)/$(NAME)-tmb.crt: $(BUILD)/mos-tmb.bin $(BUILD)/basic.rom $(BUILD)/help.bin tools/mkcrt.py
 	$(PYTHON) tools/mkcrt.py --type tmb --name "U64 BBC BASIC" -o $@ $(BUILD)/mos-tmb.bin:0 $(BUILD)/basic.rom $(BUILD)/mos-tmb.bin:1 $(BUILD)/mos-tmb.bin:2 $(BUILD)/mos-tmb.bin:3 $(BUILD)/mos-tmb.bin:4 $(BUILD)/mos-tmb.bin:5 $(BUILD)/mos-tmb.bin:6 $(BUILD)/mos-tmb.bin:7 $(BUILD)/mos-tmb.bin:8 $(BUILD)/mos-tmb.bin:9 $(BUILD)/help.bin
+
+$(BUILD)/$(NAME)-tmb-fw315.crt: $(BUILD)/mos-tmb.bin $(BUILD)/basic.rom $(BUILD)/help.bin tools/mkcrt.py
+	$(PYTHON) tools/mkcrt.py --type tmb-fw315 --name "U64 BBC BASIC" -o $@ $(BUILD)/mos-tmb.bin:0 $(BUILD)/basic.rom $(BUILD)/mos-tmb.bin:1 $(BUILD)/mos-tmb.bin:2 $(BUILD)/mos-tmb.bin:3 $(BUILD)/mos-tmb.bin:4 $(BUILD)/mos-tmb.bin:5 $(BUILD)/mos-tmb.bin:6 $(BUILD)/mos-tmb.bin:7 $(BUILD)/mos-tmb.bin:8 $(BUILD)/mos-tmb.bin:9 $(BUILD)/help.bin
 
 # --- Ultimate settings, loaded with the cartridge when it is started from
 # the Ultimate's file browser (firmware 3.15+: same name, same directory)

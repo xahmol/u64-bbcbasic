@@ -45,7 +45,7 @@ hs_clen     = HS+4              ; 3: body bytes still to come
 hs_have     = HS+7              ; 1: Content-Length known
 hs_sink     = HS+8              ; HK_*
 hs_code     = HS+9              ; 2: the status code
-hs_idle     = HS+11             ; 2: empty reads in a row
+hs_idle     = HS+11             ; 2: TIME (low 16 bits) at the last data
 hs_verb     = HS+13             ; HV_* (an offset into hv_text)
 hs_bkind    = HS+14             ; 0 no body, 1 string, 2 file
 hs_bptr     = HS+15             ; 2: the body string
@@ -66,7 +66,7 @@ HK_REU      = 0                 ; sinks
 HK_FILE     = 1
 HK_SCREEN   = 2
 HR_CHUNK    = 254               ; NET_READ: count (2) + data <= 256
-HR_IDLEMAX  = 750               ; 750 empty reads of 40 ms: 30 s
+HR_IDLEMAX  = 3000              ; centiseconds without data: 30 s
 
 ; ----------------------------------------------------------------------------
 ; http_req
@@ -647,8 +647,7 @@ hr_receive:
     sta hs_col
     sta hs_clm
     sta hs_have
-    sta hs_idle
-    sta hs_idle+1
+    jsr hr_mark
 hv_read:
     bit ESCFLG
     bpl hv_noesc
@@ -701,9 +700,8 @@ hv_some:
     lda MOSBUF
     beq hv_none
     sta hs_n
+    jsr hr_mark
     lda #0
-    sta hs_idle
-    sta hs_idle+1
     sta hs_i
 hv_byte:
     lda hs_phase                ; status line and headers
@@ -725,13 +723,16 @@ hv_body:
     bcs hv_done
     jmp hv_read
 hv_none:
-    inc hs_idle                 ; nothing: 30 s at most
-    bne hv_idle
-    inc hs_idle+1
-hv_idle:
-    lda hs_idle
-    cmp #<HR_IDLEMAX
-    lda hs_idle+1
+    php                         ; nothing: 30 s at most, on the clock
+    sei                         ; (firmware 3.16 answers at once, 3.15a
+    sec                         ; after 40 ms: reads are no measure)
+    lda mostime
+    sbc hs_idle
+    tax
+    lda mostime+1
+    sbc hs_idle+1
+    plp
+    cpx #<HR_IDLEMAX
     sbc #>HR_IDLEMAX
     bcs hv_tout
     jmp hv_read
@@ -739,6 +740,24 @@ hv_tout:
     jsr hr_close
     brk
     dta 223, 'Timeout', 0
+
+; ----------------------------------------------------------------------------
+; hr_mark
+;   Summary: note when data last came, for hr_receive's timeout.
+;   Function: the low 16 bits of TIME, read with interrupts off (the
+;            interrupt counts it).
+;   Input:   mostime.
+;   Output:  hs_idle.
+;   Uses:    A.
+hr_mark:
+    php
+    sei
+    lda mostime
+    sta hs_idle
+    lda mostime+1
+    sta hs_idle+1
+    plp
+    rts
 
 ; ----------------------------------------------------------------------------
 ; hr_hbyte

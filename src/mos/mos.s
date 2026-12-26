@@ -612,7 +612,7 @@ ban_done:
     rts
 
 banner_text:
-    dta 'U64 BBC BASIC 1.0.0', 13, 13, 'BASIC 3.10 (C)1983 Acorn', 13, 0
+    dta 'U64 BBC BASIC 1.0.1', 13, 13, 'BASIC 3.10 (C)1983 Acorn', 13, 0
 
 speed_texts:
     dta a(speed_none), a(speed_enbit), a(speed_max)

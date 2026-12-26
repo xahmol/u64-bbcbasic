@@ -25,6 +25,7 @@ import struct
 import subprocess
 import sys
 import time
+import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from c64bridge import Bridge, BridgeError  # noqa: E402
@@ -76,7 +77,10 @@ class ViceTarget(Target):
         subprocess.run(["pkill", "-f", "binarymonitoraddress ip4://127.0.0.1:%d"
                         % VICE_PORT], check=False)
         self.proc = subprocess.Popen(
-            ["x64sc", "-default", "-minimized", "+sound", "-binarymonitor",
+            [os.environ.get("X64", "x64sc"), "-default"]
+            + ([] if os.environ.get("X64") else ["-minimized"])     # (X64: a
+            # VICE of your own, e.g. a windowless build, without that option)
+            + ["+sound", "-binarymonitor",
              "-binarymonitoraddress", "ip4://127.0.0.1:%d" % VICE_PORT,
              "-cartcrt", CRT["ef"]],
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -1181,6 +1185,10 @@ def test_net(t):
     run_line(t, "*TYPE /Temp/TNET", "</html>")
     out = net("*NET GET http://httpbin.org/bytes/40000 /Temp/TNET", 120)
     assert "40000 bytes" in out["output"], out
+    # a server that thinks for 5 s first: no "Timeout" (firmware 3.16's
+    # reads answer at once: 1.0.0 counted them as 40 ms each)
+    out = net("*NET GET http://httpbin.org/delay/5 /Temp/TNET", 90)
+    assert "bytes" in out["output"] and not out["error"], out
     out = net("*NET GET http://example.com/nothere")
     assert out["error"] and out["error"]["number"] == 223 \
         and "404" in out["error"]["message"], out
@@ -1201,8 +1209,22 @@ def test_net(t):
     assert '"url": "http://httpbin.org/delete"' in out["output"], out
     for name in ("TNET", "TBODY"):
         run_line(t, "*DELETE /Temp/" + name, ">")
-    rows = run_line(t, "*NET TIME", ">", timeout=30)   # the firmware's SNTP
+    def server():
+        url = "http://%s/v1/configs/Network%%20Settings" % t.host
+        with urllib.request.urlopen(url, timeout=20) as f:
+            return json.load(f)["Network Settings"]["Time Server 1"]
+    # *NET TIME: the firmware's SNTP; the server only when one is given (up to
+    # 1.0.0 leftovers of an earlier line were taken as one)
+    before = server()
+    long = "*NET GET " + "X" * 100 + " READY"
+    run_line(t, long, ">")
+    rows = run_line(t, "*NET TIME", ">", timeout=30)
     assert any(r.count(":") == 2 for r in rows), rows  # "Sat,10 Oct 2026.08:00:00"
+    assert server() == before, (before, server())
+    run_line(t, "*NET TIME time.google.com", ">", timeout=30)
+    assert server() == "time.google.com", server()
+    run_line(t, "*NET TIME " + before, ">", timeout=30)
+    assert server() == before, server()
     run_line(t, "*NET RANDOM", "RND seeded", timeout=60)
 
 
@@ -2585,8 +2607,10 @@ def test_sound_none(t):
     run_line(t, "*SOUND SID", ">")
     run_line(t, "*SOUND", "SID mode, on")
     run_line(t, 'A%=&83:H%=(USR&C7F4 AND &FF0000) DIV &10000:PRINT "H=";~H%', "H=1D")
-    rows = run_line(t, 'SOUND 1,1,53,100:SOUND 1,1,55,100:PRINT "R=";ADVAL(-6)', "R=")
-    assert any(r.startswith("R=11") or r.startswith("R=7") for r in rows), rows
+    run_line(t, 'SOUND 1,1,53,100:SOUND 1,1,55,100:PRINT "R=";ADVAL(-6)', "R=")
+    # (the number comes a moment after its "R=")
+    screen.wait_for(t.bridge, lambda rows: any(
+        r.startswith("R=11") or r.startswith("R=7") for r in rows), 20)
     # (7: the first not started by an interrupt yet)
     run_line(t, "*SOUND STOP", ">")
     run_line(t, "*SOUND BBC", ">")

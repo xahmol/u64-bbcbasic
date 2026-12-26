@@ -9,7 +9,7 @@ extension in `vscode/` (docs/REMOTE_DEV.md).
 ## Setup
 
 1. The cartridge runs on the Ultimate (`make deploy`, then start
-   `u64bbc-tmb.crt`; the `>` prompt must be visible).
+   `u64bbc-tmb.crt`, on firmware 3.15 `u64bbc-tmb-fw315.crt`; the `>` prompt must be visible).
 2. The machine's address: `U64_HOST=192.168.1.148`, or `ULTIP1` in
    `.env`. With a network password: `ULTIMATE_PASSWORD`.
 3. MCP: this repository's `.mcp.json` registers the server

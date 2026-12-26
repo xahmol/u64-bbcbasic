@@ -112,7 +112,11 @@ class Bridge:
                 time.sleep(0.3)
 
     def read(self, address, length):
-        """Read memory, return bytes."""
+        """Read memory, return bytes (1 KB a call: c64bridge shortens the
+        text of longer reads)."""
+        if length > 0x400:
+            return b"".join(self.read(address + i, min(0x400, length - i))
+                            for i in range(0, length, 0x400))
         text, meta = self._retry("c64_memory", op="read",
                                  address="$%04X" % address, length=length)
         if "hexData" in meta:
@@ -150,6 +154,10 @@ def parse_hex_dump(text, address, length):
                 return bytes.fromhex(re.sub(r"[^0-9A-Fa-f]", "", val))[:length]
     except (ValueError, TypeError):
         pass
+    # (c64bridge of December 2026: one line, '$' and all the digits)
+    m = re.search(r"^\s*\$((?:[0-9A-Fa-f]{2})+)\s*$", text, re.M)
+    if m and len(m.group(1)) >= 2 * length:
+        return bytes.fromhex(m.group(1))[:length]
     out = bytearray()
     for line in text.splitlines():
         m = re.match(r"\s*\$?([0-9A-Fa-f]{4})\s*[:|]\s*((?:[0-9A-Fa-f]{2}\s*)+)", line)

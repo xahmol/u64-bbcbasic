@@ -426,7 +426,8 @@ nc_get1:
     sta REU_CMD
     rts
 
-; nc_fill: one read of socket nc_ch (waits at most 40 ms in the firmware)
+; nc_fill: one read of socket nc_ch (firmware 3.15a waits up to 40 ms for
+; data, 3.16 answers at once)
 ; into its receive buffer: fill = bytes read, position 0; the other side
 ; closed: the closed flag
 nc_fill:
@@ -618,7 +619,7 @@ nfl_rts:
 
 ; ----------------------------------------------------------------------------
 ; nc_eof: channel index X: C = 1 at the end (HTTP: PTR# >= EXT#; socket:
-; nothing waiting, nothing comes within 40 ms, and the other side closed)
+; nothing waiting, nothing comes, and the other side closed)
 nc_eof:
     stx nc_ch
     lda rd_chent,x
